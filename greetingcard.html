@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Untuk Kamu</title>
+    <style>
+        /* CSS: Palet Soft Pink, Clean, dan Hangat */
+        :root {
+            --bg-color: #fff0f3; /* Pink sangat lembut untuk background */
+            --card-bg: #ffffff;
+            --text-color: #5c4044; /* Warna cokelat/merah marun gelap agar hangat */
+            --btn-iya: #ffb6c1; /* Light pink pastel */
+            --btn-engga: #f0f0f0; /* Abu-abu netral */
+            --accent-pink: #ff8da1;
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh; /* Menggunakan min-height agar elastis di HP */
+            margin: 0;
+            padding: 20px;
+            color: var(--text-color);
+        }
+
+        .container {
+            background-color: var(--card-bg);
+            padding: 35px 25px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(255, 182, 193, 0.4);
+            width: 100%;
+            max-width: 420px;
+            text-align: center;
+            position: relative;
+            transition: all 0.4s ease;
+        }
+
+        .page {
+            display: none;
+            animation: fadeIn 0.6s ease-in-out forwards;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        h1 {
+            font-size: 1.35rem;
+            margin-bottom: 25px;
+            font-weight: 600;
+            line-height: 1.4;
+        }
+
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            min-height: 90px; /* Menjaga layout agar tidak meloncat saat tombol iya membesar */
+        }
+
+        button {
+            border: none;
+            border-radius: 50px;
+            padding: 12px 25px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s ease, background-color 0.3s ease;
+            outline: none;
+        }
+
+        .btn-iya {
+            background-color: var(--btn-iya);
+            color: white;
+            box-shadow: 0 4px 15px rgba(255, 182, 193, 0.6);
+        }
+
+        .btn-engga {
+            background-color: var(--btn-engga);
+            color: #888;
+        }
+
+        /* Desain Laman 3 (Kartu Ucapan) */
+        .card-title {
+            color: var(--accent-pink);
+            font-size: 1.4rem;
+            font-weight: bold;
+            margin-bottom: 15px;
+            text-align: center;
+            letter-spacing: 1px;
+        }
+
+        /* PERBAIKAN UTAMA: Ditambahkan max-height dan overflow-y scroll */
+        .card-content {
+            background-color: var(--bg-color);
+            padding: 20px 18px;
+            border-radius: 15px;
+            margin-top: 10px;
+            line-height: 1.6;
+            font-size: 0.92rem;
+            text-align: left;
+            border: 1px dashed #ffb6c1;
+            max-height: 350px; /* Batas tinggi box pesan */
+            overflow-y: auto;  /* Otomatis memunculkan scroll jika teks panjang */
+            padding-right: 10px;
+        }
+
+        /* Kustomisasi Tampilan Scrollbar agar Estetik dan Senada */
+        .card-content::-webkit-scrollbar {
+            width: 6px;
+        }
+        
+        .card-content::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        
+        .card-content::-webkit-scrollbar-thumb {
+            background-color: rgba(255, 141, 161, 0.4);
+            border-radius: 10px;
+        }
+
+        .emojis {
+            display: block;
+            text-align: center;
+            font-size: 1.2rem;
+            margin-top: 15px;
+            letter-spacing: 5px;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        
+        <div id="page1" class="page active">
+            <h1>Kamu mau buka ini?</h1>
+            <div class="btn-group">
+                <button id="iya1" class="btn-iya" onclick="lanjut(1)">Iya</button>
+                <button id="engga1" class="btn-engga" onclick="tolak(1)">Engga</button>
+            </div>
+        </div>
+
+        <div id="page2" class="page">
+            <h1>Serius??</h1>
+            <div class="btn-group">
+                <button id="iya2" class="btn-iya" onclick="lanjut(2)">Iya</button>
+                <button id="engga2" class="btn-engga" onclick="tolak(2)">Engga</button>
+            </div>
+        </div>
+
+        <div id="page3" class="page">
+            <div class="card-title">HAPPY GRADUATION</div>
+            <div class="card-content">
+                Hai ngell,<br><br>
+                selamat atas kelulusannya, makasi udah lulus bareng, makasi juga ya ngel tiga tahun bisa bareng sama kamu itu kebahagiaan yang sangat istimewa bagi aku, setelah ini kita berdua mungkin engga bisa ketemu terus, mungkin setelah ini kita bakal berjalan menempuh jalan masing' tapi aku harap tujuan dari jalan kita sama, berlabuh di pelabuhan yang sama, mungkin ini berat bagi aku, kamu itu inspirator bagi aku dan kini aku mungkin jarang ketemu inspiratorku, saturnus-ku, tapi aku yakin kalo ini bukan akhir buku tapi hanya akhir satu bab dari buku itu, bab selanjutnya masih harus kita jalanin mungkin dengan latar yang berbeda tapi aku harap endingnya bakal di latar yang sama, aku juga mau minta maaf ke kamu mungkin aku sering bikin kamu marah atau sebel sama aku, maaf yaa, good luck di sekolah yang baru, doaku selalu ngikutin kamu di manapun itu, semoga kita bisa ketemu lagi di suatu hari nanti dengan rasa yang sama 🌻.<br><br>
+                <span class="emojis">✨🪐⚘</span>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // JavaScript: Logika interaksi tombol dengan batas minimum mengecil
+        let scaleIya1 = 1;
+        let scaleEngga1 = 1;
+        let scaleIya2 = 1;
+        let scaleEngga2 = 1;
+
+        function tolak(page) {
+            if (page === 1) {
+                if (scaleEngga1 > 0.3) scaleEngga1 -= 0.15; // Mencegah tombol engga mengecil melampaui batas hilang
+                scaleIya1 += 0.25;
+                document.getElementById('engga1').style.transform = `scale(${scaleEngga1})`;
+                document.getElementById('iya1').style.transform = `scale(${scaleIya1})`;
+            } else if (page === 2) {
+                if (scaleEngga2 > 0.3) scaleEngga2 -= 0.15;
+                scaleIya2 += 0.25;
+                document.getElementById('engga2').style.transform = `scale(${scaleEngga2})`;
+                document.getElementById('iya2').style.transform = `scale(${scaleIya2})`;
+            }
+        }
+
+        function lanjut(page) {
+            document.getElementById(`page${page}`).classList.remove('active');
+            document.getElementById(`page${page + 1}`).classList.add('active');
+        }
+    </script>
+
+</body>
+</html>
